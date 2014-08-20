@@ -1,7 +1,7 @@
-git clone
-cd web/dist
-ln -s $somewhere/data data
-npm install
-python -m SimpleHTTPServer
-browser to localhost:8000
+1. git clone
+2.  cd web/dist
+3.  ln -s $somewhere/data data
+4.  npm install
+5.  python -m SimpleHTTPServer
+6.  browser to localhost:8000
  
