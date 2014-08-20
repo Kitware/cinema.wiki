@@ -2,7 +2,7 @@ Welcome to the Cinema wiki!
 
 # User's guides
 * [About Cinema](https://github.com/zachmullen/cinema/wiki/AboutCinema)
-* [Generating Cinema Data](https://github.com/zachmullen/cinema/wiki/GeneratingCinemanData)
+* [Generating Cinema Data](https://github.com/zachmullen/cinema/wiki/GeneratingCinemaData)
 * [Running Cinema](https://github.com/zachmullen/cinema/wiki/RunningCinema)
 
 # Developer's guides
