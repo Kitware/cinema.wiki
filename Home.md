@@ -1,4 +1,4 @@
-Welcome to the Cinema wiki!
+Welcome to the Cinema wiki.
 
 # User's guides
 * [About Cinema](https://github.com/Kitware/cinema/wiki/AboutCinema)
