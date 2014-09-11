@@ -1,8 +1,8 @@
 ## what it is
 
-A data viewer that lets the user interact with and explore pre-computed (typically unattended) data analyses.
+A data viewer that lets the user interact with and explore pre-computed (typically unattended) data analyses. 
 
-## history
+Compared to computing simulation results, visualization and analysis is inexpensive in terms of CPU cycles and disk write space. This is especially true when the data to be visualized is present in RAM and thus does not have to be read off of the disk. Thus, we precompute and save out large swaths of the possible data exploration space in-situ, and make them available for constant time visualization after the fact in the form of a result browser that behaves like a traditional interactive visualization tool.
 
 ## publications
 
