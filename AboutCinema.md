@@ -1,6 +1,6 @@
 ## what it is
 
-An data viewer that lets the user interact with and explore pre-computed (typically unattended) data analyses.
+A data viewer that lets the user interact with and explore pre-computed (typically unattended) data analyses.
 
 ## history
 
