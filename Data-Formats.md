@@ -10,6 +10,9 @@ We aim for backwards compatibility, so that data produced by any source in the p
 
 prototype implemented by Sebastien Jourdain et al. Corresponding to paper #2 on https://github.com/Kitware/cinema/wiki/AboutCinema#publications
 
+See: ParaViewSource/ParaView/Wrapping/Python/paraview/vtk/data_exploration.py where data has been produced on the server.
+See: ? where data is parsed by the visualizer.
+
 Data products are organized in a directory hierarchy with an info.json file at the top.
 The json file describes the set of directories and their contents.
 The elements of the top level file contain at least:
