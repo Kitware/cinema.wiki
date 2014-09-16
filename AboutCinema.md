@@ -6,5 +6,5 @@ Compared to computing simulation results, visualization and analysis is inexpens
 
 ## publications
 
-* http://www.kitware.com/blog/home/post/734
-* “An Image-based Approach to Extreme Scale In Situ Visualization and Analysis,” Ahrens et al, IEEE SC 2014
+1. http://www.kitware.com/blog/home/post/734
+2. J. Ahrens, S. Jourdain, P. O'Leary, J. Patchett, D. Rogers and M. Petersen, “An Image-based approach to extreme scale in situ visualization and analysis,” Proceedings, SC’14, New Orleans, LA, 17 November 2014, Accepted, 2014.
