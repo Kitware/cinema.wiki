@@ -6,23 +6,29 @@ Cinema can be thought of as two independent components, the data producer and th
 
 We aim for backwards compatibility, so that data produced by any source in the past will always be able to be inspected with newer visualizers. Newer visualizers are allowed to call out to updaters which transform older formats into newer conventions.
 
-### version 1
+### Prototype
 
-prototype implemented by Sebastien Jourdain et al. Corresponding to paper #2 on https://github.com/Kitware/cinema/wiki/AboutCinema#publications
+The prototype implemented by Sebastien Jourdain and Patrick O'Leary corresponds to the work described in "J. Ahrens, S. Jourdain, P. O'Leary, J. Patchett, D. Rogers and M. Petersen, “An Image-based approach to extreme scale in situ visualization and analysis,” Proceedings, SC’14, New Orleans, LA, 17 November 2014, Accepted, 2014." or paper #2 on https://github.com/Kitware/cinema/wiki/AboutCinema#publications.
+
+### Towards Version 1.0
+
+This [Cinema](https://github.com/Kitware/cinema) represents our movement towards the next version.
 
 See: ParaViewSource/ParaView/Wrapping/Python/paraview/vtk/data_exploration.py where data has been produced on the server.
 See: ? where data is parsed by the visualizer.
 
-Data products are organized in a directory hierarchy with an info.json file at the top.
+The image database are organized in a hierarchy with an _info.json_ file at the top, which describes the image database conforming to the API described here.
 
-### arguments
+# API
+
+##1 - arguments
 
 ```
     "arguments": {
 ```
 Contains a list of arguments for Cinema where only **filename** required. We provide _default_ for the argument, _label_ to possibly be used in a graphical user interface, _type_ equal to **item**, **list** or **range** that applies to _values_, which is the actual argument.
 
-  * **filename** - Defines the filenames of the files to be pulled into Cinema.
+###filename
 
 ```
         "filename": {
@@ -32,7 +38,9 @@ Contains a list of arguments for Cinema where only **filename** required. We pro
             "values": [  "rgb.jpg", "composite.json" ]
         },
 ```
-  * **field** - Defines the fields available to color map the visualization objects.
+Defines the filenames of the files to be pulled into Cinema.
+
+###field
 ```
         "field": {
             "default": "bottomDepth",
@@ -41,7 +49,9 @@ Contains a list of arguments for Cinema where only **filename** required. We pro
             "values": [ "bottomDepth", "temperature", "salinity" ]
         },
 ```
-  * **layer** - List of the layers that could be composited by Cinema. The convention is to use "_" for the background layer and characters ("A", ..., "Z", ?) for the additional layers.
+Defines the fields available to color map the visualization objects.
+
+###layer
 ```
         "layer": {
             "default": "_",
@@ -50,7 +60,9 @@ Contains a list of arguments for Cinema where only **filename** required. We pro
             "values": [ "_", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J" ]
         },
 ```
-  * **phi** - List of the phi longitude samplings for the camera.
+List of the layers that could be composited by Cinema. The convention is to use "_" for the background layer and base64 characters ("A", ..., "Z", "a", ..., "z", ...) for the additional layers.
+
+###phi
 ```
         "phi": {
             "default": "0.0",
@@ -60,7 +72,9 @@ Contains a list of arguments for Cinema where only **filename** required. We pro
                         "200.0", "220.0", "240.0", "260.0", "280.0", "300.0", "320.0", "340.0" ]
         },
 ```
-  * **theta** - List of the theta latitude samplings for the camera.
+List of the phi longitude samplings for the camera.
+
+###theta
 ```
         "theta": {
             "default": "15.0",
@@ -69,7 +83,9 @@ Contains a list of arguments for Cinema where only **filename** required. We pro
             "values": [ "15.0", "40.0", "65.0", "90", "115.0", "140.0", "165.0" ]
         },
 ```
-  * **time** - List of the time temporal samplings the image database.
+List of the theta latitude samplings for the camera.
+
+###time
 ```
         "time": {
             "default": "0",
@@ -79,10 +95,9 @@ Contains a list of arguments for Cinema where only **filename** required. We pro
         }
     },
 ```
+List of the time temporal samplings the image database.
 
-### cost
-
-Contains cost measurements for image database construction. _image-width_ is the width of the images. _images_ is the number of images contained in the image database. _space_ is the bytes used to hold the image database. _time_ is the compute wall clock time used to create the image database.
+##2 - cost
 
 ```
     "cost": {
@@ -92,24 +107,28 @@ Contains cost measurements for image database construction. _image-width_ is the
         "time": 13566.501937627792
     },
 ```
+Contains cost measurements for image database construction. _image-width_ is the width of the images. _images_ is the number of images contained in the image database. _space_ is the bytes used to hold the image database. _time_ is the compute wall clock time used to create the image database.
 
-### metadata
+##3 - metadata
 
 ```
   "metadata": {
 ```
 Contains the core metadata that describes the image database to Cinema.
 
-  * **description** - A description of the analysis and image database.
+###description
 ```
-        "description": "MPAS 120KM simulation collecting contours on salinity and 
-                       temperature.",
+        "description": "MPAS 120KM simulation collecting contours on salinity and temperature.",
 ```
-  * **dimensions** - Size of the imagery in the image database.
+A description of the analysis and image database.
+
+###dimensions
 ```
         "dimensions": [ 500, 500 ],
 ```
-  * **fields** - Defines the fields available to color map the visualization objects.
+Size of the imagery in the image database.
+
+###fields
 ```
         "fields": {
             "A": "salinity",
@@ -117,11 +136,15 @@ Contains the core metadata that describes the image database to Cinema.
             "C": "bottomDepth"
         },
 ```
-  * **id** - Like any other identification, this key is intended to be used to distinguish this image database from another image database in the **_In Situ_ Workbench** setting, but has been, typically, set to the same value as the _path_ and working directory (_working_dir_). We should find another way to identify the individual image databases and remove this key from the metadata.
+Defines the fields available to color map the visualization objects.
+
+###id
 ```
         "id": "composite-contours",
 ```
-  * **layer_fields** - _layer_fields_ defines the mapping between layers and fields for color mapping. The layer key is associated with a list of fields to color the layer.
+Like any other identification, _id_ is intended to be used to distinguish this image database from another image database in the **_In Situ_ Workbench** setting, but has been, typically, set to the same value as the _path_ and working directory (_working_dir_). We should find another way to identify the individual image databases and remove this key from the metadata.
+
+###layer_fields
 ```
         "layer_fields": { "A": [ "C" ],
                           "B": [ "B", "A" ],
@@ -136,16 +159,116 @@ Contains the core metadata that describes the image database to Cinema.
                           "K": [ "B", "A" ]
         },
 ```
-  * **layers** - _layers_ defines a string of layers by a single character (26 layers?).
+_layer_fields_ defines the mapping between layers and fields for color mapping. The layer key is associated with a list of fields to color the layer.
+
+###layers
 ```
         "layers": "ABCDEFGHIJK",
 ```
-  * **path** - see working_dir?
-  * **type** - the overall class of the analysis set, e.g. "parametric-image-stack", "image-data-stack", "line-prober-csv-stack", "point-serie-prober-csv-stack", "time-csv-stack", "composite-image-stack", "catalyst-viewer"
-  * metadata contains additional entries particular to each type of analysis
-  * **title** - a short name for the set of analyses
-* **name_pattern** - A string that describes the directory hierarchy. "{}" bracketed **arguments** are separated by "/"'s to indicate directory/subdirectory order. Each individual argument corresponds to one of the arguments. For example "{time}/{x_slice}".
-* **working_dir** - Top level directory where original data products were stored?
+_layers_ defines a string of layers by a single character (64 layers).
+
+###offset
+```
+        "offset": { "AC": 1,
+                    "BA": 3,  "BB": 2,
+                    "CA": 5,  "CB": 4,
+                    "DA": 7,  "DB": 6,
+                    "EA": 9,  "EB": 8,
+                    "FA": 11, "FB": 10,
+                    "GA": 13, "GB": 12,
+                    "HA": 15, "HB": 14,
+                    "IA": 17, "IB": 16,
+                    "JA": 19, "JB": 18,
+                    "KA": 21, "KB": 20
+        },
+```
+_offset_ defines offset of each image layer into the image sprite.
+
+###path
+```
+        "path": "composite-contours",
+```
+_path_ was intended to provide the base path prepend the _name_pattern_. Over time, the _name_pattern_ was assumed to be relative to the _info.json_ file. In this example, the _path_ is the same as the _id_, which is the same as the _working_dir_.
+
+###pipeline
+
+```
+        "pipeline": [
+```
+_pipeline_ is a list that describes the grouping of layers to use in defining a graphical user interface.
+
+**_type=layer_**
+```
+            {
+                "ids": [ "A" ],
+                "name": "Earth core",
+                "type": "layer"
+            },
+```
+_ids_ is a single layer list associating a visualization object layer with this pipeline layer. _name_ provides a label of this layer to use for a graphical user interface element. _type_ is _layer_.
+
+**_type=directory_**
+```
+            {
+                "children": [...],
+                "ids": [ "B", "C", "D", "E", "F" ],
+                "name": "Contour by temperature",
+                "type": "directory"
+            },
+```
+_ids_ and _name_ are defined similarly as with _type=layer_. _type_ is _directory_.
+
+**_children_ of _type=directory_**
+```
+                    {
+                        "ids": [ "B" ],
+                        "name": "t=5.0",
+                        "type": "layer"
+                    },
+                    {
+                        "ids": [ "C" ],
+                        "name": "t=10.0",
+                        "type": "layer"
+                    },
+                    {
+                        "ids": [ "D" ],
+                        "name": "t=15.0",
+                        "type": "layer"
+                    },
+                    {
+                        "ids": [ "E" ],
+                        "name": "t=20.0",
+                        "type": "layer"
+                    },
+                    {
+                        "ids": [ "F" ],
+                        "name": "t=25.0",
+                        "type": "layer"
+                    }
+```
+_children_ is a list of the individual children layers in the directory, and are described as _type=layer_ above.
+
+###title
+```
+        "title": "Composite contours",
+```
+_title_ is a short name of the analysis and image database.
+
+###type
+```
+        "type": "composite-image-stack"
+```
+_type_ is the overall class of the analysis set. Examples include: "_parametric-image-stack_", "_image-data-stack_", "_line-prober-csv-stack_", "_point-series-prober-csv-stack_", "_time-csv-stack_", "_composite-image-stack_", and "_catalyst-viewer_".
+
+##4 - name_pattern
+```
+    "name_pattern": "{time}/{theta}/{phi}/{filename}",
+```
+_name_pattern_ is a string that describes the image database hierarchy. "{}" bracketed **arguments** are separated by "/"'s to indicate directory/subdirectory order. Each individual argument corresponds to one of the arguments. For example "{time}".
+
+##5 - working_dir
+
+_working_dir_ was intended to provide the base path prepend the _name_pattern_. Over time, the _name_pattern_ was assumed to be relative to the _info.json_ file. In this example, the _working_dir_ is the same as the _id_, which is the same as the _path_.
 
 Complete info.json file:
 
