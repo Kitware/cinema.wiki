@@ -424,3 +424,42 @@ _working_dir_ was intended to provide the base path prepend the _name_pattern_. 
     "working_dir": composite-contours"
 }
 ```
+
+# proposed changes
+
+proposed changes attempt to maintain backwards compatibility while both clarifying the data model API and enabling new features.
+
+##1 - arguments
+
+### files
+
+```
+    "files": {
+      "image": "rgb.jpg",
+      "composite": "composite.json"
+    },
+```
+Either _files_ or the old argument _filename_ is required to define the filenames of the files to be pulled into Cinema. In the case of compositing, Cinema requires an image sprite, _image_, and a layer ordering file, _composite_.
+
+##3 - metadata
+
+###fields
+
+```
+    "fields": {
+      "A": "temperature",
+      ...
+    },
+```
+
+_fields_ maintains the same format, but is to be strictly for rgb-based image color mapping.
+
+###scalars
+
+```
+    "scalars": {
+      "B": "x position",
+      ...
+    },
+```
+_scalars_ is a new metadata item that uses 24-bit float-based images for interactive color mapping.
