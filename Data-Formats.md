@@ -261,7 +261,7 @@ _name_pattern_ is a string that describes the image database hierarchy. "{}" bra
 
 _working_dir_ was intended to provide the base path prepend the _name_pattern_. Over time, the _name_pattern_ was assumed to be relative to the _info.json_ file. In this example, the _working_dir_ is the same as the _id_, which is the same as the _path_.
 
-Complete info.json file:
+# example _info.json_ file:
 
 ```
 {
