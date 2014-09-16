@@ -14,8 +14,11 @@ The prototype implemented by Sebastien Jourdain and Patrick O'Leary corresponds 
 
 This [Cinema](https://github.com/Kitware/cinema) represents our movement towards the next version.
 
-See: ParaViewSource/ParaView/Wrapping/Python/paraview/vtk/data_exploration.py where data has been produced on the server.
-See: ? where data is parsed by the visualizer.
+_**See**_: ParaViewSource in /ParaView/Wrapping/Python/paraview/vtk/data_exploration.py where the data model is produced on the server using ParaView Catalyst or ParaView's pvbatch/pvpython.
+
+_**See**_: [VisualizationModel.js](https://github.com/Kitware/cinema/blob/master/web/src/js/lib/models/VisualizationModel.js) where data model is ingested by Cinema.
+
+## where
 
 The image database are organized in a hierarchy with an _info.json_ file at the top, which describes the image database conforming to the API described here.
 
