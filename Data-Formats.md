@@ -41,7 +41,7 @@ Contains a list of arguments for Cinema where only **filename** required. We pro
             "values": [ "bottomDepth", "temperature", "salinity" ]
         },
 ```
-  * **layer** - List of the layers that could be composited by Cinema. The convention is to use "_" for the background layer and character combinations ("A", ..., "Z", "AA", ...) for the additional layers.
+  * **layer** - List of the layers that could be composited by Cinema. The convention is to use "_" for the background layer and characters ("A", ..., "Z", ?) for the additional layers.
 ```
         "layer": {
             "default": "_",
@@ -102,14 +102,45 @@ Contains the core metadata that describes the image database to Cinema.
 
   * **description** - A description of the analysis and image database.
 ```
-        "description": "MPAS 120KM simulation collecting contours on Salinity and Temperature.",
+        "description": "MPAS 120KM simulation collecting contours on salinity and 
+                       temperature.",
 ```
-  * **dimensions** - Size of the imagery
+  * **dimensions** - Size of the imagery in the image database.
 ```
         "dimensions": [ 500, 500 ],
 ```
+  * **fields** - Defines the fields available to color map the visualization objects.
+```
+        "fields": {
+            "A": "salinity",
+            "B": "temperature",
+            "C": "bottomDepth"
+        },
+```
+  * **id** - Like any other identification, this key is intended to be used to distinguish this image database from another image database in the **_In Situ_ Workbench** setting, but has been, typically, set to the same value as the _path_ and working directory (_working_dir_). We should find another way to identify the individual image databases and remove this key from the metadata.
+```
+        "id": "composite-contours",
+```
+  * **layer_fields** - _layer_fields_ defines the mapping between layers and fields for color mapping. The layer key is associated with a list of fields to color the layer.
+```
+        "layer_fields": { "A": [ "C" ],
+                          "B": [ "B", "A" ],
+                          "C": [ "B", "A" ],
+                          "D": [ "B", "A" ],
+                          "E": [ "B", "A" ],
+                          "F": [ "B", "A" ],
+                          "G": [ "B", "A" ],
+                          "H": [ "B", "A" ],
+                          "I": [ "B", "A" ],
+                          "J": [ "B", "A" ],
+                          "K": [ "B", "A" ]
+        },
+```
+  * **layers** - _layers_ defines a string of layers by a single character (26 layers?).
+```
+        "layers": "ABCDEFGHIJK",
+```
   * **path** - see working_dir?
-  * **id** - ?
   * **type** - the overall class of the analysis set, e.g. "parametric-image-stack", "image-data-stack", "line-prober-csv-stack", "point-serie-prober-csv-stack", "time-csv-stack", "composite-image-stack", "catalyst-viewer"
   * metadata contains additional entries particular to each type of analysis
   * **title** - a short name for the set of analyses
@@ -166,7 +197,8 @@ Complete info.json file:
         "time": 13566.501937627792
     },
     "metadata": {
-        "description": "Contour on Salinity and Temperature.",
+        "description": "MPAS 120KM simulation collecting contours on salinity and 
+                       temperature.",
         "dimensions": [ 500, 500 ],
         "fields": {
             "A": "salinity",
