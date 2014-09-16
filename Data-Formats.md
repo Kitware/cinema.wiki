@@ -93,14 +93,16 @@ Contains cost measurements for image database construction. _image-width_ is the
     },
 ```
 
-* **name_pattern** - A string that describes the directory hierarchy. "{}" bracketed **arguments** are separated by "/"'s to indicate directory/subdirectory order. Each individual argument corresponds to one of the arguments. For example "{time}/{x_slice}".
-* **metadata** - Contains at least:
+### metadata
+
 ```
   "metadata": {
 ```
-  ** **description** - A longer description of the set of analysis
+Contains the core metadata that describes the image database to Cinema.
+
+  * **description** - A description of the analysis and image database.
 ```
-        "description": "Contour on Salinity and Temperature.",
+        "description": "MPAS 120KM simulation collecting contours on Salinity and Temperature.",
 ```
   * **dimensions** - Size of the imagery
 ```
@@ -111,7 +113,7 @@ Contains cost measurements for image database construction. _image-width_ is the
   * **type** - the overall class of the analysis set, e.g. "parametric-image-stack", "image-data-stack", "line-prober-csv-stack", "point-serie-prober-csv-stack", "time-csv-stack", "composite-image-stack", "catalyst-viewer"
   * metadata contains additional entries particular to each type of analysis
   * **title** - a short name for the set of analyses
-
+* **name_pattern** - A string that describes the directory hierarchy. "{}" bracketed **arguments** are separated by "/"'s to indicate directory/subdirectory order. Each individual argument corresponds to one of the arguments. For example "{time}/{x_slice}".
 * **working_dir** - Top level directory where original data products were stored?
 
 Complete info.json file:
