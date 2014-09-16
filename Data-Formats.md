@@ -427,7 +427,7 @@ _working_dir_ was intended to provide the base path prepend the _name_pattern_. 
 
 # proposed changes
 
-proposed changes attempt to maintain backwards compatibility while both clarifying the data model API and enabling new features.
+Proposed changes attempt to maintain backwards compatibility while both clarifying the data model API and enabling new features.
 
 ##1 - arguments
 
