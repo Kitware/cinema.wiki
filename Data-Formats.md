@@ -1,6 +1,6 @@
-## About
+## about
 
-Cinema can be thought of as two independent components, the data producer and the data visualizer. Implementations for the two components can vary, as long as the two sides conform to a common data model.
+Cinema can be thought of as two independent components, the data producer and the data visualizer. Implementations for the two components can vary, as long as the two sides conform to a common data model. This document describes the data model API.
 
 _**See**_: ParaViewSource in /ParaView/Wrapping/Python/paraview/vtk/data_exploration.py where the data model is produced on the server using ParaView Catalyst or ParaView's pvbatch/pvpython.
 
