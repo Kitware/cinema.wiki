@@ -14,43 +14,63 @@ See: ParaViewSource/ParaView/Wrapping/Python/paraview/vtk/data_exploration.py wh
 See: ? where data is parsed by the visualizer.
 
 Data products are organized in a directory hierarchy with an info.json file at the top.
-The json file describes the set of directories and their contents.
-The elements of the top level file contain at least:
 
-* **working_dir** - Top level directory where original data products were stored?
+### arguments
+
 ```
     "arguments": {
-        "field": {
-            "default": "bottomDepth",
-            "label": "field",
-            "type": "list",
-            "values": [ "bottomDepth", "temperature", "salinity" ]
-        },
+```
+Contains a list of arguments for Cinema where only **filename** required. We provide _default_ for the argument, _label_ to possibly be used in a graphical user interface, _type_ equal to **item**, **list** or **range** that applies to _values_, which is the actual argument.
+
+  * **filename** - Defines the filenames of the files to be pulled into Cinema.
+
+```
         "filename": {
             "default": "rgb.jpg",
             "label": "filename",
             "type": "list",
             "values": [  "rgb.jpg", "composite.json" ]
         },
+```
+  * **field** - Defines the fields available to color map the visualization objects.
+```
+        "field": {
+            "default": "bottomDepth",
+            "label": "field",
+            "type": "list",
+            "values": [ "bottomDepth", "temperature", "salinity" ]
+        },
+```
+  * **layer** - List of the layers that could be composited by Cinema. The convention is to use "_" for the background layer and character combinations ("A", ..., "Z", "AA", ...) for the additional layers.
+```
         "layer": {
             "default": "_",
             "label": "layer",
             "type": "list",
             "values": [ "_", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J" ]
         },
+```
+  * **phi** - List of the phi longitude samplings for the camera.
+```
         "phi": {
             "default": "0.0",
             "label": "phi",
             "type": "range",
-            "values": [ "0.0", "20.0", "40.0", "60.0", "80.0", "100.0", "120.0", "140.0", "160.0", "180.0", "200.0",
-                        "220.0", "240.0", "260.0", "280.0", "300.0", "320.0", "340.0" ]
+            "values": [ "0.0", "20.0", "40.0", "60.0", "80.0", "100.0", "120.0", "140.0", "160.0", "180.0", 
+                        "200.0", "220.0", "240.0", "260.0", "280.0", "300.0", "320.0", "340.0" ]
         },
+```
+  * **theta** - List of the theta latitude samplings for the camera.
+```
         "theta": {
             "default": "15.0",
             "label": "theta",
             "type": "range",
             "values": [ "15.0", "40.0", "65.0", "90", "115.0", "140.0", "165.0" ]
         },
+```
+  * **time** - List of the time temporal samplings the image database.
+```
         "time": {
             "default": "0",
             "label": "time",
@@ -59,7 +79,20 @@ The elements of the top level file contain at least:
         }
     },
 ```
-* **arguments** - Contains a list of analysis parameters where each has a list of values over which it ranges within the set of results. For example "time" : { "values" : [-10.0, -1.0, 0.0, 1.0, 10.0, 100.0]}.
+
+### cost
+
+Contains cost measurements for image database construction. _image-width_ is the width of the images. _images_ is the number of images contained in the image database. _space_ is the bytes used to hold the image database. _time_ is the compute wall clock time used to create the image database.
+
+```
+    "cost": {
+        "image-width": 500,
+        "images": 1386,
+        "space": 2971263922,
+        "time": 13566.501937627792
+    },
+```
+
 * **name_pattern** - A string that describes the directory hierarchy. "{}" bracketed **arguments** are separated by "/"'s to indicate directory/subdirectory order. Each individual argument corresponds to one of the arguments. For example "{time}/{x_slice}".
 * **metadata** - Contains at least:
 ```
@@ -79,32 +112,24 @@ The elements of the top level file contain at least:
   * metadata contains additional entries particular to each type of analysis
   * **title** - a short name for the set of analyses
 
-```
-    "cost": {
-        "image-width": 500,
-        "images": 1386,
-        "space": 2971263922,
-        "time": 13566.501937627792
-    },
-```
-* **cost** - Contains measurement of the time and memory taken to produce the data.
+* **working_dir** - Top level directory where original data products were stored?
 
 Complete info.json file:
 
 ```
 {
     "arguments": {
-        "field": {
-            "default": "bottomDepth",
-            "label": "field",
-            "type": "list",
-            "values": [ "bottomDepth", "temperature", "salinity" ]
-        },
         "filename": {
             "default": "rgb.jpg",
             "label": "filename",
             "type": "list",
             "values": [  "rgb.jpg", "composite.json" ]
+        },
+        "field": {
+            "default": "bottomDepth",
+            "label": "field",
+            "type": "list",
+            "values": [ "bottomDepth", "temperature", "salinity" ]
         },
         "layer": {
             "default": "_",
@@ -116,8 +141,8 @@ Complete info.json file:
             "default": "0.0",
             "label": "phi",
             "type": "range",
-            "values": [ "0.0", "20.0", "40.0", "60.0", "80.0", "100.0", "120.0", "140.0", "160.0", "180.0", "200.0",
-                        "220.0", "240.0", "260.0", "280.0", "300.0", "320.0", "340.0" ]
+            "values": [ "0.0", "20.0", "40.0", "60.0", "80.0", "100.0", "120.0", "140.0", "160.0", "180.0", 
+                        "200.0", "220.0", "240.0", "260.0", "280.0", "300.0", "320.0", "340.0" ]
         },
         "theta": {
             "default": "15.0",
