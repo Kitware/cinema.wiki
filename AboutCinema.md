@@ -10,7 +10,7 @@ We aim for backwards compatibility, so that data produced by any source in the p
 
 ### Prototype
 
-The prototype implemented by Sebastien Jourdain and Patrick O'Leary corresponds to the work described in "J. Ahrens, S. Jourdain, P. O'Leary, J. Patchett, D. Rogers and M. Petersen, “An Image-based approach to extreme scale in situ visualization and analysis,” Proceedings, SC’14, New Orleans, LA, 17 November 2014, Accepted, 2014." or paper #2 on https://github.com/Kitware/cinema/wiki/AboutCinema#publications.
+The prototype implemented by Sebastien Jourdain and Patrick O'Leary corresponds to the work described in "J. Ahrens, S. Jourdain, P. O'Leary, J. Patchett, D. Rogers and M. Petersen, “An Image-based approach to extreme scale in situ visualization and analysis,” Proceedings, SC’14, New Orleans, LA, 17 November 2014, Accepted, 2014." or paper #2 below.
 
 ### Towards Version 1.0
 
