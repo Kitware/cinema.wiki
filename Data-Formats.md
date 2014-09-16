@@ -1,18 +1,6 @@
 ## About
 
-Cinema can be thought of as two independent components, the data producer and the data visualizer. Implementations for the two components can vary, as long as the two sides conform to a common data format.
-
-## Versions
-
-We aim for backwards compatibility, so that data produced by any source in the past will always be able to be inspected with newer visualizers. Newer visualizers are allowed to call out to updaters which transform older formats into newer conventions.
-
-### Prototype
-
-The prototype implemented by Sebastien Jourdain and Patrick O'Leary corresponds to the work described in "J. Ahrens, S. Jourdain, P. O'Leary, J. Patchett, D. Rogers and M. Petersen, “An Image-based approach to extreme scale in situ visualization and analysis,” Proceedings, SC’14, New Orleans, LA, 17 November 2014, Accepted, 2014." or paper #2 on https://github.com/Kitware/cinema/wiki/AboutCinema#publications.
-
-### Towards Version 1.0
-
-This [Cinema](https://github.com/Kitware/cinema) represents our movement towards the next version.
+Cinema can be thought of as two independent components, the data producer and the data visualizer. Implementations for the two components can vary, as long as the two sides conform to a common data model.
 
 _**See**_: ParaViewSource in /ParaView/Wrapping/Python/paraview/vtk/data_exploration.py where the data model is produced on the server using ParaView Catalyst or ParaView's pvbatch/pvpython.
 
