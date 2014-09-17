@@ -1,5 +1,4 @@
-## Cinema 
-![](https://raw.githubusercontent.com/kitware/cinema/master/web/dist/assets/img/icon.png)
+## Cinema ![](https://raw.githubusercontent.com/kitware/cinema/master/web/dist/assets/img/icon.png)
 
 ## what it is
 
