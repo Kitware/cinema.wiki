@@ -1,7 +1,7 @@
 Welcome to the Cinema wiki.
 
 # User's guides
-* [About](https://github.com/Kitware/cinema/wiki/AboutCinema)
+* [About](https://github.com/Kitware/cinema/wiki/About)
 * [Running Cinema](https://github.com/Kitware/cinema/wiki/RunningCinema)
 * [Generating Data](https://github.com/Kitware/cinema/wiki/GeneratingCinemaData)
 
