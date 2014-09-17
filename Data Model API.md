@@ -127,7 +127,17 @@ Size of the imagery in the image database.
             "C": "bottomDepth"
         },
 ```
-Defines the fields available to color map the visualization objects.
+Defines the RGB fields available to color map the visualization objects.
+
+###scalars
+```
+        "scalars": {
+            "D": "vRTData",
+            "E": "vBrownianVectorsX",
+            "F": "vBrownianVectorsY"
+        },
+```
+Defines the scalar fields available for the visualization objects.
 
 ###id
 ```
@@ -150,7 +160,7 @@ Like any other identification, _id_ is intended to be used to distinguish this i
                           "K": [ "B", "A" ]
         },
 ```
-_layer_fields_ defines the mapping between layers and fields for color mapping. The layer key is associated with a list of fields to color the layer.
+_layer_fields_ defines the mapping between layers and fields or scalars for color mapping. The layer key is associated with a list of fields to color the layer or scalars that can be used to compute colors dynamically.
 
 ###layers
 ```
