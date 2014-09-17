@@ -3,7 +3,7 @@ Welcome to the Cinema wiki.
 ## User's guides
 * [About](https://github.com/Kitware/cinema/wiki/About)
 * [Running Cinema](https://github.com/Kitware/cinema/wiki/RunningCinema)
-* [Generating Data](https://github.com/Kitware/cinema/wiki/GeneratingCinemaData)
+* [Generating Data](https://github.com/Kitware/cinema/wiki/Generating Data)
 
 ## Developer's guides
 * [Data Model API](https://github.com/Kitware/cinema/wiki/Data Model API)
