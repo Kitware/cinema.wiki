@@ -1,4 +1,4 @@
-## Cinema Wiki
+## ![](https://raw.githubusercontent.com/kitware/cinema/master/web/dist/assets/img/icon.png) Cinema Wiki
 
 ## end-user's guides
 * [About](https://github.com/Kitware/cinema/wiki/About)
