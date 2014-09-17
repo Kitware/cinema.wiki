@@ -1,7 +1,7 @@
 Welcome to the Cinema wiki.
 
 # User's guides
-* [About Cinema](https://github.com/Kitware/cinema/wiki/AboutCinema)
+* [About](https://github.com/Kitware/cinema/wiki/AboutCinema)
 * [Running Cinema](https://github.com/Kitware/cinema/wiki/RunningCinema)
 * [Generating Data](https://github.com/Kitware/cinema/wiki/GeneratingCinemaData)
 
@@ -10,6 +10,6 @@ Welcome to the Cinema wiki.
 * [Style Guide](https://github.com/Kitware/cinema/wiki/StyleGuide)
 * [Committing Changes](https://github.com/Kitware/cinema/wiki/CommittingChanges)
 * [Testing](https://github.com/Kitware/cinema/wiki/RegressionTests)
-* [Data format](https://github.com/Kitware/cinema/wiki/Data Formats)
+* [Data Model API](https://github.com/Kitware/cinema/wiki/Data Model API)
 * [Generating Data](https://github.com/Kitware/cinema/wiki/GeneratingCinemaData)
 * [Development planning](https://github.com/Kitware/cinema/wiki/DevelopmentPlans)
