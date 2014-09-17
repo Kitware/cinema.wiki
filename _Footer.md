@@ -1,1 +1,1 @@
--> ![](https://raw.githubusercontent.com/kitware/cinema/master/web/dist/assets/img/icon.png) <-
+![](https://raw.githubusercontent.com/kitware/cinema/master/web/dist/assets/img/icon.png)
