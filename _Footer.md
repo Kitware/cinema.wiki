@@ -1,1 +1,0 @@
-[]()<p style='text-align: right;'>[title](http://example.com), author(s), date, [OCLC ref](https://www.worldcat.org/oclc/)</p>
