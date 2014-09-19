@@ -1,5 +1,14 @@
 To generate synthetic data for testing and development:
 
+To make a standard composite data set.
 ```
 pvpython ParaView/Plugins/RGBZView/Scripts/TestMPIDataExploration.py
+```
+
+To make data that is suitable for dynamic lighting:
+```
+from a paraview built with Dave's cinema branches (both VTK and ParaView)
+pvpython
+import paraview.data_exploration
+paraview.data_exploration.test5()
 ```
