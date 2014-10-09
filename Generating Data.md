@@ -13,4 +13,4 @@ import paraview.data_exploration
 paraview.data_exploration.test5()
 ```
 
-There is also now a `generate_data` subdirectory inside of the top level `scripts` directory where we are beginning to accumulate data generate scripts.  The first one in there shows how to create a Cinema dataset from the `disk_out_ref.ex2` data set found in the `ParaViewData` repository.
+There is also now a `generate_data` subdirectory inside of the top level `scripts` directory where we are beginning to accumulate data generation scripts.  The first one in there shows how to create a Cinema dataset from the `disk_out_ref.ex2` data set found in the `ParaViewData` repository.
